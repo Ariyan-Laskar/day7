@@ -1,0 +1,129 @@
+products = {}
+cart = {}
+
+
+def add_product():
+    name = input("Enter product name: ")
+    price = float(input("Enter product price: "))
+
+    products[name] = price
+
+    print("Product added successfully!")
+
+
+def view_products():
+    if not products:
+        print("No products available.")
+    else:
+        print("\n--- Available Products ---")
+
+        for name, price in products.items():
+            print(name, "- ₹", price)
+
+
+def add_to_cart():
+    view_products()
+
+    name = input("\nEnter product name: ")
+
+    if name in products:
+        quantity = int(input("Enter quantity: "))
+
+        cart[name] = quantity
+
+        print("Product added to cart!")
+
+    else:
+        print("Product not found!")
+
+def view_cart():
+    if not cart:
+        print("\nCart is empty!")
+
+    else:
+        total = 0
+
+        print("\n--- Shopping Cart ---")
+
+        for name, quantity in cart.items():
+
+            price = products[name]
+
+            amount = price * quantity
+
+            print("Product:", name)
+            print("Price:", price)
+            print("Quantity:", quantity)
+            print("Total:", amount)
+            print("-------------------")
+
+            total = total + amount
+
+        print("Final Total = ₹", total)
+
+
+def update_cart():
+    name = input("Enter product name: ")
+
+    if name in cart:
+
+        quantity = int(input("Enter new quantity: "))
+
+        cart[name] = quantity
+
+        print("Quantity updated!")
+
+    else:
+        print("Product is not in cart!")
+
+
+def remove_from_cart():
+    name = input("Enter product name: ")
+
+    if name in cart:
+
+        del cart[name]
+
+        print("Product removed!")
+
+    else:
+        print("Product is not in cart!")
+
+
+while True:
+
+    print("\n===== ONLINE SHOPPING CART =====")
+    print("1. Add Product")
+    print("2. View Products")
+    print("3. Add to Cart")
+    print("4. View Cart")
+    print("5. Update Quantity")
+    print("6. Remove Product")
+    print("7. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_product()
+
+    elif choice == "2":
+        view_products()
+
+    elif choice == "3":
+        add_to_cart()
+
+    elif choice == "4":
+        view_cart()
+
+    elif choice == "5":
+        update_cart()
+
+    elif choice == "6":
+        remove_from_cart()
+
+    elif choice == "7":
+        print("Thank you for shopping!")
+        break
+
+    else:
+        print("Invalid choice!")
