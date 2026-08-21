@@ -1,0 +1,63 @@
+inventory={}
+
+def add():
+  name = input("Enter the name of the product: ")
+  price = float(input("Enter the price of the product: "))
+  quantity = int(input("Enter the quantity of the product: "))
+
+
+  inventory[name] = {"price": price, "quantity": quantity}
+  print("Product added successfully!")
+
+def view():
+  if not inventory:
+    print("No products in inventory.")
+  else:
+    print("Inventory:")
+    for name, details in inventory.items():
+      print(f"{name}: Price - {details['price']}, Quantity - {details['quantity']}")
+
+def update():
+  name = input("Enter the name of the product to update: ")
+  if name in inventory:
+    price = float(input("Enter the new price of the product: "))
+    quantity = int(input("Enter the new quantity of the product: "))
+
+    inventory[name]["price"] = price
+    inventory[name]["quantity"] = quantity
+    print("Product updated successfully!")
+  else:
+    print("Product not found in inventory.")
+
+def delete():
+  name = input("Enter the name of the product to delete: ")
+  if name in inventory:
+    del inventory[name]
+    print("Product deleted successfully!")
+  else:
+    print("Product not found in inventory.")
+
+def main():
+  while True:
+    print("\nInventory Management System")
+    print("1. Add Product")
+    print("2. View Inventory")
+    print("3. Update Product")
+    print("4. Delete Product")
+    print("5. Exit")
+    choice = input("Enter your choice (1-5): ")
+    if choice == '1':
+      add()
+    elif choice == '2':
+      view()
+    elif choice == '3':
+      update()
+    elif choice == '4':
+      delete()
+    elif choice == '5':
+      print("Exiting the program.")
+      break
+    else:
+      print("Invalid choice. Please try again.")
+        
+main()
